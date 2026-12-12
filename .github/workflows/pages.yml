@@ -18,11 +18,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Download site source
+        run: |
+          mkdir source
+          curl --fail --location --silent --show-error \
+            "https://codeload.github.com/${GITHUB_REPOSITORY}/legacy.tar.gz/${GITHUB_SHA}" \
+            | tar -xz --strip-components=1 -C source
       - uses: actions/configure-pages@v5
       - uses: actions/jekyll-build-pages@v1
         with:
-          source: ./
+          source: ./source
           destination: ./_site
       - uses: actions/upload-pages-artifact@v3
         with:
